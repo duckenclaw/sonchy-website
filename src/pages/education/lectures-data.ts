@@ -70,6 +70,21 @@ export const LECTURES: Lecture[] = [
     ],
   },
   {
+    id: 10,
+    description:
+      'Диалоги и конфликты: 72 минуты о том, как писать правдоподобные диалоги. Химия между персонажами, внутренние и внешние функции диалога, эргономика речи, фазы диалога, правило 5 диалогов, характерная речь и 6 приёмов — и как случайно не написать диалог как ИИ.',
+    price: '2590 Р',
+    coverImage: '/education/lecture-dialogue.webp',
+    buyLink: 'https://app.lava.top/products/0ce04238-4c5a-4bed-ac4c-b6b3b17c28f0',
+    images: [
+      '/education/lecture-dialogue-0.webp',
+      '/education/lecture-dialogue-1.webp',
+      '/education/lecture-dialogue-2.webp',
+      '/education/lecture-dialogue-3.webp',
+      '/education/lecture-dialogue-4.webp',
+    ],
+  },
+  {
     id: 7,
     description:
       'Что почитать о сторителлинге: PDF на 26 страниц со ссылками, книгами и упражнениями.',
