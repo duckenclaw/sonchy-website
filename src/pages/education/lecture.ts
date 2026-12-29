@@ -1,3 +1,6 @@
+/** Picks the price artwork that matches the pack's wrapping paper. */
+export type PackTheme = 'story' | 'blog' | 'all_in_one';
+
 export interface Lecture {
   id: number;
   description: string;
@@ -14,4 +17,11 @@ export interface Lecture {
    * button. Must match a key of MATERIALS in server/index.js.
    */
   material?: string;
+  /** Marks a bundle of lectures sold together at a discount. */
+  pack?: {
+    theme: PackTheme;
+    title: string;
+    /** Price of the contents bought separately, shown crossed out. */
+    regularPrice: string;
+  };
 }

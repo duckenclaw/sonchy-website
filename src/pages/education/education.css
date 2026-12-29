@@ -70,6 +70,73 @@
   width: calc((100% - 4.5rem) / 4);
 }
 /* ====================
+   NEW YEAR PACKS STYLES
+   ==================== */
+/* Наборы стоят первыми в фиолетовом блоке, над обычными лекциями */
+.lecture-packs {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  /* Leaves room for the price art, which hangs below the covers. */
+  margin-bottom: 5rem;
+}
+.lecture-packs-dates {
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-secondary);
+  background: url('/education/packs-dates-bg.svg') no-repeat center;
+  background-size: 100% 100%;
+  padding: 1.6rem 4rem 1.8rem;
+  text-align: center;
+  letter-spacing: 0.05em;
+  margin: 0;
+}
+.lecture-packs-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  width: 100%;
+}
+/* Обложка набора занимает всю карточку: у лекций вокруг неё есть поля */
+.lecture-card-pack .lecture-card-frame {
+  padding: 0;
+  min-height: 0;
+}
+.lecture-card-pack .lecture-card-cover-image {
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1;
+}
+.pack-price {
+  display: block;
+  padding: 0;
+  transition: transform var(--transition-normal);
+  filter: drop-shadow(0 4px 5px rgba(35, 43, 54, 0.4));
+}
+.pack-price svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.pack-price:hover {
+  transform: translateY(-3px) rotate(-1.5deg);
+}
+/* Свисает с нижнего края, чтобы не закрывать надписи на обложке */
+.lecture-card-pack-price {
+  position: absolute;
+  top: 84%;
+  left: 9%;
+  width: 82%;
+  z-index: 2;
+}
+.lecture-modal-pack-price {
+  width: min(340px, 80%);
+}
+/* ====================
    LECTURE CARD STYLES
    ==================== */
 .lecture-card {
@@ -498,6 +565,21 @@
     flex: 0 0 calc((100% - 1rem) / 2);
     width: calc((100% - 1rem) / 2);
   }
+  /* Наборы: по одному в ряд, во всю ширину */
+  .lecture-packs {
+    gap: 1.5rem;
+    margin-bottom: 5.5rem;
+  }
+  .lecture-packs-dates {
+    font-size: clamp(1.5rem, 7.6vw, 2.6rem);
+    padding: 1.2rem 1.6rem 1.3rem;
+    letter-spacing: 0.02em;
+  }
+  .lecture-packs-cards {
+    grid-template-columns: 1fr;
+    gap: 4.5rem;
+    max-width: 440px;
+  }
   .lecture-card-frame {
     min-height: 180px;
     padding: 1rem 0.5rem;
@@ -660,5 +742,8 @@
   }
   .lecture-gallery-title {
     font-size: 2.2rem;
+  }
+  .lecture-packs-cards {
+    gap: 1.25rem;
   }
 }

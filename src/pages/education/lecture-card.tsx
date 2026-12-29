@@ -1,3 +1,4 @@
+import PackPrice from './pack-price';
 import StarBadge from './star-badge';
 import type { Lecture } from './lecture';
 
@@ -14,18 +15,21 @@ interface LectureCardProps {
  * Paid lectures get a price button that jumps straight to the shop. Free
  * materials have nowhere to jump to — they are mailed from the form inside the
  * modal — so they carry the star badge in the corner instead, and the whole
- * card is the way in.
+ * card is the way in. Packs are drawn larger and carry their own price art.
  */
 function LectureCard({ lecture, onDetailsClick, onBuyClick }: LectureCardProps) {
+  const { pack } = lecture;
   const isFree = Boolean(lecture.material);
 
   return (
     <div
-      className="lecture-card"
+      className={`lecture-card ${pack ? 'lecture-card-pack' : ''}`}
       onClick={onDetailsClick}
       role="button"
       tabIndex={0}
       onKeyDown={(e) => {
+        // Keys pressed on the price button bubble up here; leave those to it.
+        if (e.target !== e.currentTarget) return;
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           onDetailsClick();
@@ -35,14 +39,23 @@ function LectureCard({ lecture, onDetailsClick, onBuyClick }: LectureCardProps) 
       <div className="lecture-card-frame">
         <img
           src={lecture.coverImage}
-          alt=""
+          alt={pack ? `Набор «${pack.title}»` : ''}
           className="lecture-card-cover-image"
-          loading="lazy"
-          decoding="async"
+          // Packs open the page, so their covers should not wait.
+          loading={pack ? 'eager' : 'lazy'}
+          decoding={pack ? 'sync' : 'async'}
         />
       </div>
 
-      {isFree ? (
+      {pack ? (
+        <PackPrice
+          theme={pack.theme}
+          price={lecture.price}
+          regularPrice={pack.regularPrice}
+          className="lecture-card-pack-price"
+          onClick={onBuyClick}
+        />
+      ) : isFree ? (
         <StarBadge className="lecture-card-badge" label={lecture.price} />
       ) : (
         <button
