@@ -1,4 +1,4 @@
-/** Picks the price artwork that matches the pack's wrapping paper. */
+/** Picks the price tag colours that match the pack's wrapping paper. */
 export type PackTheme = 'story' | 'blog' | 'all_in_one';
 
 export interface Lecture {
