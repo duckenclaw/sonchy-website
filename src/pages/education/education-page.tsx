@@ -4,7 +4,6 @@ import PageLayout from '@/components/page-layout/page-layout';
 import LectureGallery from './lecture-gallery';
 import LectureModal from './lecture-modal';
 import { LECTURES } from './lectures-data';
-import { PACKS } from './packs-data';
 import type { Lecture } from './lecture';
 import './education.css';
 
@@ -34,7 +33,6 @@ function EducationPage() {
       headerDesktopOnly
     >
       <LectureGallery
-        packs={PACKS}
         lectures={LECTURES}
         onDetailsClick={handleDetailsClick}
         onBuyClick={openBuyLink}

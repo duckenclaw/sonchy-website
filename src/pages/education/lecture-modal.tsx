@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { useFocusTrap } from '@/hooks/use-focus-trap';
 import EmailSection from './email-section';
-import PackPrice from './pack-price';
 import type { Lecture } from './lecture';
 
 interface LectureModalProps {
@@ -82,9 +81,7 @@ function LectureModal({ lecture, isOpen, position, onClose, onBuyClick }: Lectur
         className={`lecture-modal ${isOpen ? 'show' : ''}`}
         role="dialog"
         aria-modal="true"
-        aria-label={
-          lecture.pack ? `Подробнее о наборе «${lecture.pack.title}»` : 'Подробнее о лекции'
-        }
+        aria-label="Подробнее о лекции"
         style={
           {
             '--modal-start-x': START_OFFSETS_X[position] ?? '0px',
@@ -164,14 +161,6 @@ function LectureModal({ lecture, isOpen, position, onClose, onBuyClick }: Lectur
               // Keyed per lecture so switching cards does not carry a typed
               // address or a leftover status line over to the next material.
               <EmailSection key={lecture.id} material={lecture.material} />
-            ) : lecture.pack ? (
-              <PackPrice
-                theme={lecture.pack.theme}
-                price={lecture.price}
-                regularPrice={lecture.pack.regularPrice}
-                className="lecture-modal-pack-price"
-                onClick={onBuyClick}
-              />
             ) : (
               <button type="button" className="lecture-modal-buy-button" onClick={onBuyClick}>
                 {lecture.price}

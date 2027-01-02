@@ -1,4 +1,3 @@
-import PackPrice from './pack-price';
 import StarBadge from './star-badge';
 import type { Lecture } from './lecture';
 
@@ -15,15 +14,14 @@ interface LectureCardProps {
  * Paid lectures get a price button that jumps straight to the shop. Free
  * materials have nowhere to jump to — they are mailed from the form inside the
  * modal — so they carry the star badge in the corner instead, and the whole
- * card is the way in. Packs are drawn larger and carry their own price art.
+ * card is the way in.
  */
 function LectureCard({ lecture, onDetailsClick, onBuyClick }: LectureCardProps) {
-  const { pack } = lecture;
   const isFree = Boolean(lecture.material);
 
   return (
     <div
-      className={`lecture-card ${pack ? 'lecture-card-pack' : ''}`}
+      className="lecture-card"
       onClick={onDetailsClick}
       role="button"
       tabIndex={0}
@@ -39,23 +37,14 @@ function LectureCard({ lecture, onDetailsClick, onBuyClick }: LectureCardProps) 
       <div className="lecture-card-frame">
         <img
           src={lecture.coverImage}
-          alt={pack ? `Набор «${pack.title}»` : ''}
+          alt=""
           className="lecture-card-cover-image"
-          // Packs open the page, so their covers should not wait.
-          loading={pack ? 'eager' : 'lazy'}
-          decoding={pack ? 'sync' : 'async'}
+          loading="lazy"
+          decoding="async"
         />
       </div>
 
-      {pack ? (
-        <PackPrice
-          theme={pack.theme}
-          price={lecture.price}
-          regularPrice={pack.regularPrice}
-          className="lecture-card-pack-price"
-          onClick={onBuyClick}
-        />
-      ) : isFree ? (
+      {isFree ? (
         <StarBadge className="lecture-card-badge" label={lecture.price} />
       ) : (
         <button
